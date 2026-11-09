@@ -231,58 +231,50 @@ GP-Traffstant/
 
 ### 1. Configure the backend
 
+All environment variables live in the **backend**. There is no project `.env` in the frontend for API keys or secrets.
+
 ```bash
 cd backend
 npm install
-```
-
-Copy the example environment file and edit it:
-
-```bash
 cp .env.example .env
 ```
 
-Add the configuration described in [Environment Configuration](#environment-configuration). Do not commit this file or share its secret values.
+Edit `backend/.env` and set at least `TOMTOM_API_KEY` and `JWT_SECRET`. See [Environment Configuration](#environment-configuration) for the full list. Do not commit `.env` or share its secret values.
 
-For local development, keep backend and frontend on the same port convention. The recommended local setup is:
-
-- Backend: `PORT=4000` in `backend/.env` (matches `backend/.env.example`)
-- Frontend: `REACT_APP_API_BASE=http://localhost:4000`
-
-If `PORT` is omitted, `server.js` falls back to `5000`. In that case set the frontend API base to `http://localhost:5000` instead.
+`backend/.env.example` sets `PORT=4000`, which matches the frontend default API base (`http://localhost:4000`). If you change `PORT`, keep that in mind when running the frontend.
 
 ### 2. Start the backend
+
+From the `backend` directory:
 
 ```bash
 npm start
 ```
 
-### 3. Configure and start the frontend
+### 3. Start the frontend
 
 In a second terminal:
 
 ```bash
 cd frontend
 npm install
-```
-
-Create `frontend/.env` with the backend URL:
-
-```dotenv
-REACT_APP_API_BASE=http://localhost:4000
-```
-
-Then start the React development server:
-
-```bash
 npm start
 ```
 
-Open the frontend URL printed by Create React App (normally `http://localhost:3000`).
+Open the frontend URL printed by Create React App (normally `http://localhost:3000`). The frontend talks to `http://localhost:4000` by default, so no frontend `.env` is required for the recommended local setup.
 
 ## Environment Configuration
 
-Create `backend/.env` locally from `backend/.env.example`. The following variables are read by the backend:
+Environment configuration is **backend-only**.
+
+1. Go to the `backend` folder.
+2. Copy the example file:
+   ```bash
+   cp .env.example .env
+   ```
+3. Edit `backend/.env` with your keys and settings.
+
+The following variables are read by the backend from `backend/.env`:
 
 | Variable | Purpose | Required / Default |
 |---|---|---|
@@ -297,9 +289,7 @@ Create `backend/.env` locally from `backend/.env.example`. The following variabl
 | `FUEL_PRICE_95` | Overrides configured 95-octane gasoline price (SAR/L) | Optional; uses the value in `fuelPrices.js` otherwise |
 | `TRAFFSTANT_DB_PATH` | Overrides the SQLite database file path | Optional; defaults to `backend/data/traffstant.db` |
 
-The frontend reads `REACT_APP_API_BASE` from `frontend/.env`. If unset, the frontend source defaults to `http://localhost:4000`.
-
-**Security:** Never commit `.env` files, API keys, database files, or production secrets. Use a strong `JWT_SECRET` outside local development.
+**Security:** Never commit `backend/.env`, API keys, database files, or production secrets. Use a strong `JWT_SECRET` outside local development.
 
 ## API Overview
 
