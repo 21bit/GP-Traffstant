@@ -71,8 +71,7 @@ export default function PlannerMap({
   activeRouteId,
   trafficPoints = [],
 }) {
-  const theme = getMapTheme();
-  const tiles = MAP_TILE_LAYERS[theme] || MAP_TILE_LAYERS.day;
+  const tiles = MAP_TILE_LAYERS.day;
   const activeRoute =
     routes.find((r) => r.id === activeRouteId) || routes[0] || null;
   const routeCoords = activeRoute?.coordinates || [];
